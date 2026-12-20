@@ -100,6 +100,12 @@ textarea{min-height:76px;resize:vertical}
 .bar span:last-child{text-align:end;font-weight:500}
 .alert{box-shadow:inset 0 0 0 2px var(--danger)}
 .alert h3{font-size:16px;font-weight:500;color:var(--danger)}
+.vets{margin-top:var(--space-4);padding-top:var(--space-2);border-top:1px solid var(--line)}
+.vets h3{color:var(--ink)}
+.vet{display:block;min-height:48px;padding:var(--space-2) 0;color:var(--ink);text-decoration:none;overflow-wrap:anywhere}
+.vet+.vet{border-top:1px solid var(--line)}
+.vet small{display:block;font-size:13px;color:var(--ink-muted)}
+.vet .num{display:block;color:var(--mango-ink);font-weight:500;white-space:nowrap}
 .alert ul{margin:6px 0 0;padding-inline-start:20px}
 .status{font-size:13px;color:var(--ink-muted);text-align:center;margin:var(--space-6) 0 var(--space-2)}
 .status a{color:var(--mango-ink);font-weight:500;text-underline-offset:2px}
@@ -160,7 +166,15 @@ textarea{min-height:76px;resize:vertical}
     <ul><li>Straining in the litter box with no pee</li><li>Breathing with mouth open, or blue or pale gums</li><li>Ate a lily, or any part of one</li><li>Collapse, seizure, or vomiting many times in a row</li></ul>
     <h3 style="margin-top:12px">Same day</h3>
     <ul><li>No pee in 24 hours</li><li>Not eating for 24 hours</li><li>Diarrhoea or vomiting more than once</li><li>Hiding and listless</li></ul>
-    <div class="hint">Insurance: Folksam Stor. Nearest 24/7 animal emergency clinic: ____________</div>
+    <div class="vets">
+      <h3>Who to call</h3>
+      <a class="vet" href="tel:+4687412700"><span>Haninge Djurklinik<small>Our vet. Hermanstorpsvägen 4, Handen. Mon–Thu 8–20, Fri 8–16. Takes urgent cases when they can, call first.</small></span><span class="num">08-741 27 00</span></a>
+      <div class="hint">Out of hours, Haninge Djurklinik refers to:</div>
+      <a class="vet" href="tel:+46101479000"><span>AniCura Regiondjursjukhuset Bagarmossen</span><span class="num">010-147 90 00</span></a>
+      <a class="vet" href="tel:+46843733401"><span>AWAKE Djursjukhus</span><span class="num">08-437 334 01</span></a>
+      <a class="vet" href="tel:+46850528800"><span>Evidensia Södra Djursjukhuset Kungens Kurva</span><span class="num">08-505 288 00</span></a>
+      <div class="hint">Insurance: Folksam Stor.</div>
+    </div>
   </div>
 
   <p class="status" id="status"></p>
