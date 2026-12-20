@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Marta's day</title>
+<meta name="claude:search" content="A phone-first daily routine tracker for a kitten. Tap each task as it is done (meals, water, litter, evening play and wind-down, brushing, pee, poop and a quiet night), see who did it and when, undo a mistaken tap, and add photos to any task. Shows which task is due next, recent days as a dot grid, a weekly care list (ears, eyes, catnip, nails, litter, weigh-in) with when each was last done, a weight log and a short list of warning signs. Like a habit tracker or pet care log, in warm mango orange under a photo of the cat.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Trocchi&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Marta design system v1 tokens: see the "Marta design system" artifact */
+:root{color-scheme:light dark;
+--bg:light-dark(#F5F5F5,#060606);--surface:light-dark(#FFFFFF,#181818);--surface-2:light-dark(#EFEFEF,#232323);
+--ink:light-dark(#181818,#FCFCFC);--ink-muted:light-dark(#6B6B6B,#A3A3A3);--line:light-dark(#DEDEDE,#333333);
+--mango-300:#FFC24B;--mango-500:#FFA41B;--mango-700:#FF8A00;--on-mango:#1B1716;
+--mango-ink:light-dark(#9A4A00,#FFC24B);--mango-soft:light-dark(rgba(255,164,27,.18),rgba(255,164,27,.16));
+--night:#181818;--danger:light-dark(#D92D20,#FF6B5E);
+--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-8:32px;
+--radius-sm:12px;--radius-lg:24px;--radius-pill:999px;
+--shadow-card:0 1px 2px rgba(0,0,0,.05),0 2px 6px rgba(0,0,0,.04);--ease:200ms ease}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{margin:0;font-weight:400}
+h1{font:400 clamp(36px,10vw,44px)/1 Trocchi,Georgia,serif}
+b,strong{font-weight:500}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--mango-700);outline-offset:2px}
+header :focus-visible{outline-color:var(--night)}
+.hero{position:relative;height:min(36vh,380px);background:var(--night);overflow:hidden}
+@media (max-height:700px){.hero{height:26vh}}
+.hero img{width:100%;height:100%;object-fit:cover;object-position:72% 42%;display:block}
+.ring{position:absolute;right:var(--space-4);bottom:var(--space-4);width:84px;height:84px;background:var(--mango-500);border-radius:50%;box-shadow:0 4px 16px rgba(0,0,0,.3)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font:400 22px Trocchi,serif;color:var(--on-mango)}
+header{background:linear-gradient(160deg,var(--mango-300),var(--mango-500) 55%,var(--mango-700));color:var(--on-mango);padding:var(--space-5) var(--space-4) var(--space-6)}
+.wrap{max-width:560px;margin:0 auto}
+.date{margin-top:6px;font-weight:500}
+.sync{display:inline-flex;align-items:center;gap:6px;margin-top:var(--space-2);padding:2px 10px;border-radius:var(--radius-pill);background:rgba(27,23,22,.1);font-size:13px;font-weight:500}
+.sync::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.45}
+.sync.on::before{opacity:1}
+.who{display:flex;gap:var(--space-2);margin-top:var(--space-4);align-items:center;flex-wrap:wrap;border-radius:var(--radius-pill);transition:box-shadow var(--ease)}
+.who.need{box-shadow:0 0 0 3px var(--night);padding-inline:var(--space-3) var(--space-2)}
+.who span{font-size:14px;font-weight:500}
+.pill{min-height:44px;padding:0 var(--space-5);border-radius:var(--radius-pill);border:0;background:rgba(27,23,22,.1);color:var(--on-mango);font-weight:500;transition:background var(--ease),color var(--ease),transform 80ms}
+.pill:active{transform:scale(.97)}
+.pill[aria-pressed=true]{background:var(--night);color:var(--mango-300)}
+.pill.light{background:rgba(255,255,255,.45);font-size:14px}
+.pill:disabled{opacity:.4;cursor:default;transform:none}
+.daynav{display:flex;gap:var(--space-2);margin-top:var(--space-3)}
+.daynav .pill{flex:1;max-width:140px;padding:0 var(--space-3)}
+.first{margin:var(--space-3) 0 0;font-size:14px}
+main{padding:var(--space-4) var(--space-4) 96px}
+.sec{margin:var(--space-6) 0 10px;font:400 24px/1.2 Trocchi,Georgia,serif}
+.trow{display:grid;grid-template-columns:minmax(0,1fr) 52px;gap:6px;margin-bottom:var(--space-2)}
+.no-assets .cam{display:none}.no-assets .trow{grid-template-columns:minmax(0,1fr)}
+.task{display:flex;align-items:center;gap:var(--space-3);width:100%;min-height:60px;padding:var(--space-3) var(--space-4);background:var(--surface);border:0;border-radius:var(--radius-sm);box-shadow:var(--shadow-card);text-align:start;transition:background var(--ease),transform 80ms}
+.task:active,.cam:active{transform:scale(.985)}
+.task .tick{width:30px;height:30px;flex:none;border-radius:50%;background:var(--surface-2);display:grid;place-items:center;transition:background var(--ease)}
+.task .t{flex:1}
+.task .n{font-weight:500}
+.task .s{font-size:14px;color:var(--ink-muted)}
+.task.done{background:var(--mango-soft);box-shadow:none}
+.task.done .s{color:var(--mango-ink);font-weight:500}
+.task.done .tick{background:var(--mango-500)}
+.task.done .tick::after{content:"";width:12px;height:7px;border:2.5px solid var(--on-mango);border-top:0;border-right:0;transform:translateY(-2px) rotate(-45deg)}
+.chip{flex:none;padding:2px 10px;border-radius:var(--radius-pill);font-size:13px;font-weight:500;background:var(--surface-2);color:var(--ink)}
+.chip.due{background:var(--mango-500);color:var(--on-mango)}
+.cam{border:0;border-radius:var(--radius-sm);background:var(--surface);box-shadow:var(--shadow-card);display:grid;place-items:center;min-height:52px;transition:transform 80ms}
+.cam svg{width:22px;height:22px;stroke:var(--mango-ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.thumbs{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap;padding:0 4px}
+.thumbs:empty{display:none}
+.th{width:64px;height:64px;padding:0;border:0;border-radius:10px;overflow:hidden;background:var(--surface-2)}
+.th img,.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.up{font-size:13px;color:var(--mango-ink);align-self:center}
+.card{background:var(--surface);border-radius:var(--radius-lg);padding:var(--space-5);box-shadow:var(--shadow-card)}
+label{display:block;font-weight:500;margin-bottom:6px}
+input,textarea{width:100%;font:16px Inter,sans-serif;padding:10px 14px;min-height:44px;border-radius:var(--radius-sm);border:0;background:var(--surface-2);color:var(--ink)}
+textarea{min-height:76px;resize:vertical}
+.hint{font-size:13px;color:var(--ink-muted);margin-top:var(--space-2)}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:var(--space-2)}
+.ph{position:relative;aspect-ratio:1;padding:0;border:0;border-radius:var(--radius-sm);overflow:hidden;background:var(--surface-2)}
+.ph span{position:absolute;left:0;right:0;bottom:0;padding:14px 6px 4px;font-size:12px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.7));text-align:start}
+.empty{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center}
+.empty img{width:96px;height:128px;object-fit:cover;border-radius:var(--radius-sm)}
+.grid{display:grid;gap:3px;align-items:center}
+.grid .h{color:var(--ink-muted);text-align:center;font-size:12px}
+.grid .l{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grid i{display:block;aspect-ratio:1;border-radius:var(--radius-pill);background:var(--surface-2)}
+.grid i.y{background:var(--mango-500)}
+.bars{display:grid;gap:var(--space-2)}
+.bar{display:grid;grid-template-columns:5.5em 1fr 4em;gap:var(--space-2);align-items:center;font-size:14px}
+.bar div{height:12px;border-radius:var(--radius-pill);background:linear-gradient(90deg,var(--mango-300),var(--mango-500))}
+.bar span:last-child{text-align:end;font-weight:500}
+.alert{box-shadow:inset 0 0 0 2px var(--danger)}
+.alert h3{font-size:16px;font-weight:500;color:var(--danger)}
+.alert ul{margin:6px 0 0;padding-inline-start:20px}
+.status{font-size:13px;color:var(--ink-muted);text-align:center;margin:var(--space-6) 0 var(--space-2)}
+.toast{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translate(-50%,140%);visibility:hidden;width:min(528px,calc(100% - 32px));display:flex;align-items:center;gap:var(--space-3);padding:6px 6px 6px var(--space-4);min-height:56px;border-radius:var(--radius-sm);background:var(--night);color:#FCFCFC;font-size:15px;box-shadow:0 6px 24px rgba(0,0,0,.25);transition:transform var(--ease),visibility var(--ease);z-index:5}
+.toast.show{transform:translate(-50%,0);visibility:visible}
+.toast span{flex:1}
+.toast button{min-height:44px;padding:0 var(--space-4);border:0;border-radius:var(--radius-pill);background:var(--mango-300);color:var(--on-mango);font-weight:500}
+.toast button[hidden]{display:none}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;flex-direction:column;align-items:center;justify-content:center;gap:var(--space-3);padding:var(--space-4);z-index:9}
+#lb.on{display:flex}
+#lb img{max-width:100%;max-height:72vh;border-radius:var(--radius-sm)}
+#lb p{color:#fff;margin:0;text-align:center}
+#lb .acts{display:flex;gap:var(--space-2)}
+#lb button{min-height:44px;padding:0 var(--space-5);border-radius:var(--radius-pill);border:0;font-weight:500;background:#2a2a2a;color:#fff}
+#lb button.pri{background:var(--mango-500);color:var(--on-mango)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="hero"><img src="img/marta-window.jpg" alt="Marta, a red and white Maine Coon kitten, sitting by a window with Christmas lights"><div class="ring" id="ring" role="img" aria-label="0 of 12 tasks done"><svg viewBox="0 0 84 84" width="84" height="84" aria-hidden="true"><circle cx="42" cy="42" r="36" fill="none" stroke="rgba(27,23,22,.15)" stroke-width="8"/><circle id="arc" cx="42" cy="42" r="36" fill="none" stroke="#1B1716" stroke-width="8" stroke-linecap="round" stroke-dasharray="0 999" transform="rotate(-90 42 42)"/></svg><b id="pct" aria-hidden="true">0/12</b></div></div>
+<header><div class="wrap">
+  <h1>Marta's day</h1>
+  <div class="date" id="date">Today</div>
+  <div class="sync" id="sync">Connecting…</div>
+  <div class="who" id="who" role="group" aria-label="Who is logging"><span>I am</span><button class="pill" id="w-Son" aria-pressed="false">Son</button><button class="pill" id="w-Ema" aria-pressed="false">Ema</button></div>
+  <p class="first" id="first" hidden>Pick your name once. This phone remembers it.</p>
+  <nav class="daynav" aria-label="Choose day"><button class="pill light" id="prev" aria-label="Previous day">‹ Prev</button><button class="pill light" id="today">Today</button><button class="pill light" id="next" aria-label="Next day">Next ›</button></nav>
+</div></header>
+
+<main class="wrap">
+  <div id="tasks"></div>
+
+  <h2 class="sec">Weekly care</h2>
+  <p class="hint" style="margin:-4px 0 10px">Not every day. Tick it on the day you do it, and it shows when it was last done.</p>
+  <div id="weekly"></div>
+
+  <h2 class="sec">Weight and notes</h2>
+  <div class="card">
+    <label for="weight">Weight (kg), once a week</label>
+    <input id="weight" type="number" inputmode="decimal" step="0.01" min="0" max="15" placeholder="e.g. 3.40">
+    <label for="note" style="margin-top:12px">Note for the day</label>
+    <textarea id="note" placeholder="Appetite, mood, anything odd…"></textarea>
+    <div class="hint">Saves when you tap outside the box.</div>
+  </div>
+
+  <h2 class="sec">Photos of the day</h2>
+  <div class="card" id="photos"></div>
+
+  <h2 class="sec" id="gridTitle">Last 14 days</h2>
+  <div class="card"><div class="grid" id="grid"></div></div>
+
+  <h2 class="sec">Weight log</h2>
+  <div class="card"><div class="bars" id="bars"></div><div class="hint">Female Maine Coon guide: about 3.2 to 4.5 kg at 6 months, 4.1 to 5.4 kg at 9 months.</div></div>
+
+  <h2 class="sec">Call the vet if</h2>
+  <div class="card alert">
+    <h3>Now (emergency)</h3>
+    <ul><li>Straining in the litter box with no pee</li><li>Breathing with mouth open, or blue or pale gums</li><li>Ate a lily, or any part of one</li><li>Collapse, seizure, or vomiting many times in a row</li></ul>
+    <h3 style="margin-top:12px">Same day</h3>
+    <ul><li>No pee in 24 hours</li><li>Not eating for 24 hours</li><li>Diarrhoea or vomiting more than once</li><li>Hiding and listless</li></ul>
+    <div class="hint">Insurance: Folksam Stor. Nearest 24/7 animal emergency clinic: ____________</div>
+  </div>
+
+  <p class="status" id="status"></p>
+  <input type="file" id="file" accept="image/*" hidden>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toastMsg"></span><button id="undo" hidden>Undo</button></div>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Photo"><img id="lbimg" alt=""><p id="lbcap"></p><div class="acts"><button id="lbdel">Remove photo</button><button id="lbx" class="pri">Close</button></div></div>
+
+<script>
+{
+const TASKS=[
+ {k:"m1",n:"Breakfast (feeder)",s:"05:00 · 25 g Canagan dry. Check the bowl is empty",g:"Morning",at:"05:00"},
+ {k:"water",n:"Fresh water",s:"Clean bowl, refill",g:"Morning"},
+ {k:"lit1",n:"Litter scooped, morning",s:"Cattia clumping, no crystal or silica",g:"Morning"},
+ {k:"m2",n:"Afternoon meal",s:"15:30 · 20 g Canagan dry",g:"Day",at:"15:30"},
+ {k:"brush",n:"Brushing",s:"A few minutes, belly and ruff",g:"Day"},
+ {k:"play1",n:"Play session 1",s:"18:30 · 15 min wand toy: stalk, chase, pounce",g:"Sleepy evening",at:"18:30"},
+ {k:"play2",n:"Play session 2, the big one",s:"20:40 · 15 to 20 min until she slows down. End with a catch and 2 or 3 Fina Fisken treats",g:"Sleepy evening",at:"20:40"},
+ {k:"m3",n:"Evening meal",s:"21:00 · whole Monster Kitten pouch + 15 g Canagan dry",g:"Sleepy evening",at:"21:00"},
+ {k:"lit2",n:"Litter scooped, evening",s:"",g:"Sleepy evening"},
+ {k:"feed",n:"Feeder filled for 05:00",s:"25 g Canagan dry",g:"Sleepy evening"},
+ {k:"calm",n:"Quiet time",s:"From 21:30: lights dim, no more play",g:"Sleepy evening",at:"21:30"},
+ {k:"pee",n:"Peed",s:"Seen or clumps in litter",g:"Health"},
+ {k:"poop",n:"Pooped",s:"Normal shape and colour",g:"Health"},
+ {k:"night",n:"Quiet night",s:"Tick next morning if she let you sleep. No reply to night meowing",g:"Health"}
+];
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad=n=>String(n).padStart(2,"0");
+const key=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const fromKey=k=>{const[y,m,d]=k.split("-").map(Number);return new Date(y,m-1,d)};
+const todayKey=()=>key(new Date());
+const nowHM=()=>{const n=new Date();return pad(n.getHours())+":"+pad(n.getMinutes())};
+const CAM='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
+let assets=null,uploading={},camKey="",lbAt=null,last=null,toastT=0;
+let day=todayKey(),cur={},all={},db=null,unsubDay=null;
+let who="";try{who=localStorage.getItem("marta-who")||""}catch(e){}
+
+function toast(msg,undo){
+  $("toastMsg").textContent=msg;$("undo").hidden=!undo;$("toast").classList.add("show");
+  clearTimeout(toastT);toastT=setTimeout(()=>{$("toast").classList.remove("show");last=null},undo?6000:2500);
+}
+function needWho(){
+  $("who").classList.add("need");
+  scrollTo({top:$("who").getBoundingClientRect().top+scrollY-120,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});
+  $("w-Son").focus({preventScroll:true});toast("First tap Son or Ema at the top.");
+}
+function setWho(w){who=w;try{localStorage.setItem("marta-who",w)}catch(e){}
+  for(const n of["Son","Ema"])$("w-"+n).setAttribute("aria-pressed",String(n===w));
+  $("first").hidden=!!w;if(w)$("who").classList.remove("need")}
+
+function chipFor(t){
+  if(!t.at||day!==todayKey()||cur[t.k])return"";
+  const hm=nowHM();
+  if(hm>=t.at)return`<span class="chip due">Due</span>`;
+  const anyDue=TASKS.some(y=>y.at&&!cur[y.k]&&hm>=y.at);
+  const next=TASKS.find(x=>x.at&&!cur[x.k]&&hm<x.at);
+  return !anyDue&&next&&next.k===t.k?`<span class="chip">Next</span>`:"";
+}
+function renderTasks(){
+  let html="",g="";
+  for(const t of TASKS){
+    if(t.g!==g){g=t.g;html+=`<h2 class="sec">${g}</h2>`}
+    const v=cur[t.k];
+    let s=t.s;
+    if(v)s=`Done ${esc(v.at)}${v.by?" by "+esc(v.by):""}`;
+    const ph=(cur["ph_"+t.k]||[]).map((p,i)=>`<button class="th" data-k="${t.k}" data-i="${i}" aria-label="Open photo ${i+1} for ${t.n}"><img src="/_blob/${esc(p.id)}" alt="" loading="lazy"></button>`).join("")+(uploading[t.k]?`<span class="up">Uploading…</span>`:"");
+    html+=`<div class="trow"><button class="task${v?" done":""}" data-k="${t.k}" aria-pressed="${!!v}"><span class="tick"></span><span class="t"><span class="n">${t.n}</span><br><span class="s">${s}</span></span>${chipFor(t)}</button><button class="cam" data-k="${t.k}" aria-label="Add photo for ${t.n}">${CAM}</button><div class="thumbs">${ph}</div></div>`;
+  }
+  $("tasks").innerHTML=html;
+  renderPhotos();renderWeekly();
+  const done=TASKS.filter(t=>cur[t.k]).length;
+  $("pct").textContent=done+"/"+TASKS.length;
+  $("ring").setAttribute("aria-label",done+" of "+TASKS.length+" tasks done");
+  $("arc").setAttribute("stroke-dasharray",(226.2*done/TASKS.length)+" 999");
+  const d=fromKey(day),isToday=day===todayKey();
+  $("date").textContent=(isToday?"Today, ":"")+d.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"});
+  $("next").disabled=day>=todayKey();$("today").disabled=isToday;
+  if(document.activeElement!==$("weight"))$("weight").value=cur.weight??"";
+  if(document.activeElement!==$("note"))$("note").value=cur.note??"";
+}
+
+const WEEKLY=[
+ {k:"w_ear",n:"Ear check",s:"Weekly. Clean the outer ear only if dirty, with a Vet's Best ear finger pad. Never push into the canal",every:7},
+ {k:"w_eye",n:"Eye wipe",s:"Only when needed: crust or tear stains. A fresh Vet's Best eye pad for each eye, wipe away from the eye",every:0},
+ {k:"w_nip",n:"Catnip spray",s:"Daytime only, a few times a week, on a post or toy. Not in the evening",every:3},
+ {k:"w_nail",n:"Nail trim",s:"Every 1 to 2 weeks, only the clear tips",every:14},
+ {k:"w_lit",n:"Full litter change",s:"Every 2 to 3 weeks: empty, wash the box with mild soap, refill",every:14},
+ {k:"weight",n:"Weigh-in",s:"Weekly, same day and time. Enter it under Weight below",every:7,weigh:true}
+];
+function lastDone(w){
+  const has=v=>w.weigh?typeof v==="number":!!v;
+  const t=todayKey();
+  const d=Object.keys(all).filter(k=>k<=t&&has(all[k]?.[w.k])).sort().pop();
+  return d?Math.round((fromKey(t)-fromKey(d))/864e5):null;
+}
+function renderWeekly(){
+  $("weekly").innerHTML=WEEKLY.map(w=>{
+    const on=w.weigh?typeof cur.weight==="number":!!cur[w.k];
+    const ago=lastDone(w);
+    const when=ago===null?"Not done yet":ago===0?"Last done today":ago===1?"Last done yesterday":`Last done ${ago} days ago`;
+    const due=w.every&&(ago===null||ago>=w.every)&&!on;
+    const by=!w.weigh&&cur[w.k]?.by?` · ${esc(cur[w.k].at)} by ${esc(cur[w.k].by)}`:"";
+    return `<div class="trow"><button class="task${on?" done":""}" data-w="${w.k}" aria-pressed="${on}"><span class="tick"></span><span class="t"><span class="n">${w.n}</span><br><span class="s">${w.s}</span><br><span class="s" style="font-weight:500">${when}${by}</span></span>${due?'<span class="chip due">Due</span>':""}</button></div>`;
+  }).join("");
+}
+function renderHistory(){
+  const n=innerWidth<440?7:14;
+  $("gridTitle").textContent="Last "+n+" days";
+  $("grid").style.gridTemplateColumns=`7.5em repeat(${n},minmax(0,1fr))`;
+  const days=[];for(let i=n-1;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push(key(d))}
+  let h=`<span></span>`+days.map(k=>`<span class="h">${fromKey(k).getDate()}</span>`).join("");
+  for(const t of TASKS)h+=`<span class="l">${t.n}</span>`+days.map(k=>`<i class="${all[k]?.[t.k]?"y":""}" title="${t.n} ${k}"></i>`).join("");
+  $("grid").innerHTML=h;
+  const w=Object.keys(all).sort().filter(k=>typeof all[k].weight==="number").slice(-8);
+  const max=Math.max(6,...w.map(k=>all[k].weight));
+  $("bars").innerHTML=w.length?w.map(k=>`<div class="bar"><span>${fromKey(k).toLocaleDateString("en-GB",{day:"numeric",month:"short"})}</span><div style="width:${(all[k].weight/max*100).toFixed(1)}%"></div><span>${all[k].weight.toFixed(2)}</span></div>`).join(""):`<div class="hint">No weights yet. Weigh her once a week, same day and time.</div>`;
+}
+
+/* storage: shared db when available, this phone only otherwise */
+const local={get(){try{return JSON.parse(localStorage.getItem("marta-days")||"{}")}catch(e){return{}}},put(o){try{localStorage.setItem("marta-days",JSON.stringify(o))}catch(e){}}};
+async function save(fields){
+  Object.assign(cur,fields);all[day]={...cur};renderTasks();renderHistory();
+  if(db){
+    const ref=db.doc("days/"+day);
+    try{await ref.update(fields)}catch(e){try{await ref.set({date:day,...cur})}catch(e2){toast("Could not save. Check your connection.")}}
+  }else{const o=local.get();o[day]={...cur};local.put(o)}
+}
+function watchDay(){
+  if(unsubDay){unsubDay();unsubDay=null}
+  cur={...(all[day]||{})};renderTasks();
+  if(db)unsubDay=db.doc("days/"+day).onSnapshot(s=>{cur=s.exists?{...s.data()}:{};all[day]={...cur};renderTasks();renderHistory()});
+}
+function go(k){day=k;last=null;$("toast").classList.remove("show");watchDay()}
+
+function renderPhotos(){
+  const list=[];for(const t of TASKS)(cur["ph_"+t.k]||[]).forEach((p,i)=>list.push({t,p,i}));
+  $("photos").innerHTML=list.length?`<div class="photos">${list.map(({t,p,i})=>`<button class="ph" data-k="${t.k}" data-i="${i}" aria-label="Open photo for ${t.n}"><img src="/_blob/${esc(p.id)}" alt="" loading="lazy"><span>${t.n} · ${esc(p.at)} ${esc(p.by)}</span></button>`).join("")}</div>`
+   :`<div class="empty"><img src="img/marta-star.jpg" alt="Marta looking up at a paper star in the window"><div>No photos yet ${day===todayKey()?"today":"this day"}.<div class="hint">${assets?"Tap the camera next to any task to add one. Son and Ema both see it.":"Photos need the app opened in Claude by Son or Ema with edit access."}</div></div></div>`;
+}
+async function shrink(file){
+  try{const bmp=await createImageBitmap(file);const r=Math.min(1,1600/Math.max(bmp.width,bmp.height));const c=document.createElement("canvas");c.width=Math.round(bmp.width*r);c.height=Math.round(bmp.height*r);c.getContext("2d").drawImage(bmp,0,0,c.width,c.height);const b=await new Promise(res=>c.toBlob(res,"image/jpeg",.82));return b||file}catch(e){return file}
+}
+$("file").addEventListener("change",async e=>{
+  const f=e.target.files[0],k=camKey,d=day;e.target.value="";if(!f||!k||!assets)return;
+  uploading[k]=1;renderTasks();
+  try{
+    const blob=await shrink(f);const r=await assets.upload(blob);
+    const entry={id:r.id,at:nowHM(),by:who};
+    if(d===day)await save({["ph_"+k]:[...(cur["ph_"+k]||[]),entry]});
+    toast("Photo saved");
+  }catch(err){toast("Photo not saved: "+(err?.message||"try again"))}
+  delete uploading[k];renderTasks();
+});
+function openLb(k,i){const p=(cur["ph_"+k]||[])[i];if(!p)return;lbAt={k,i};$("lbimg").src="/_blob/"+p.id;$("lbcap").textContent=TASKS.find(t=>t.k===k).n+" · "+p.at+(p.by?" by "+p.by:"");$("lb").classList.add("on");$("lbx").focus()}
+function closeLb(){$("lb").classList.remove("on");lbAt=null}
+$("lbx").addEventListener("click",closeLb);
+$("lb").addEventListener("click",e=>{if(e.target===$("lb"))closeLb()});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&lbAt)closeLb()});
+$("lbdel").addEventListener("click",async()=>{
+  if(!lbAt)return;const{k,i}=lbAt;const arr=[...(cur["ph_"+k]||[])];const[p]=arr.splice(i,1);closeLb();
+  await save({["ph_"+k]:arr});try{await assets?.delete(p.id)}catch(e){}
+  toast("Photo removed");
+});
+$("photos").addEventListener("click",e=>{const b=e.target.closest(".ph");if(b)openLb(b.dataset.k,+b.dataset.i)});
+$("tasks").addEventListener("click",e=>{
+  const th=e.target.closest(".th");if(th){openLb(th.dataset.k,+th.dataset.i);return}
+  const cam=e.target.closest(".cam");if(cam){if(!who){needWho();return}camKey=cam.dataset.k;$("file").click();return}
+  const b=e.target.closest(".task");if(!b)return;
+  if(!who){needWho();return}
+  const k=b.dataset.k,t=TASKS.find(x=>x.k===k),prev=cur[k]||null;
+  const next=prev?null:{at:nowHM(),by:who};
+  last={k,prev,day};
+  save({[k]:next});
+  toast(next?`${t.n} done ${next.at}`:`${t.n} unticked`,true);
+});
+$("weekly").addEventListener("click",e=>{
+  const b=e.target.closest(".task");if(!b)return;
+  const w=WEEKLY.find(x=>x.k===b.dataset.w);
+  if(w.weigh){$("weight").focus();$("weight").scrollIntoView({block:"center"});return}
+  if(!who){needWho();return}
+  const prev=cur[w.k]||null,next=prev?null:{at:nowHM(),by:who};
+  last={k:w.k,prev,day};save({[w.k]:next});
+  toast(next?`${w.n} done ${next.at}`:`${w.n} unticked`,true);
+});
+$("undo").addEventListener("click",()=>{
+  if(!last||last.day!==day)return;
+  const{k,prev}=last;last=null;save({[k]:prev});toast("Undone");
+});
+$("weight").addEventListener("change",e=>{const v=parseFloat(e.target.value);save({weight:isFinite(v)&&v>0?Math.round(v*100)/100:null});toast("Weight saved")});
+$("note").addEventListener("change",e=>{save({note:e.target.value.slice(0,1000)});toast("Note saved")});
+for(const n of["Son","Ema"])$("w-"+n).addEventListener("click",()=>setWho(n));
+$("prev").addEventListener("click",()=>{const d=fromKey(day);d.setDate(d.getDate()-1);go(key(d))});
+$("next").addEventListener("click",()=>{const d=fromKey(day);d.setDate(d.getDate()+1);if(key(d)<=todayKey())go(key(d))});
+$("today").addEventListener("click",()=>go(todayKey()));
+let rw=innerWidth;addEventListener("resize",()=>{if((innerWidth<440)!==(rw<440))renderHistory();rw=innerWidth});
+setInterval(()=>{if(day===todayKey()&&!document.activeElement?.matches("input,textarea"))renderTasks()},60000);
+
+document.body.classList.add("no-assets");setWho(who);all=local.get();watchDay();renderHistory();
+const sync=(on,txt)=>{$("sync").textContent=txt;$("sync").classList.toggle("on",on)};
+const timer=setTimeout(()=>{if(!db)sync(false,"This phone only")},10000);
+(async()=>{
+  try{db=await window.claude?.use?.("db")}catch(e){db=null}
+  try{assets=db?await window.claude.use("assets"):null}catch(e){assets=null}
+  document.body.classList.toggle("no-assets",!assets);renderPhotos();
+  clearTimeout(timer);
+  if(!db){sync(false,"This phone only");$("status").textContent="Open in Claude, signed in, to share the log with Ema.";return}
+  sync(true,"Shared with Ema and Son");
+  watchDay();
+  const onAll=s=>{for(const d of s.docs){all[d.id||d.data().date]={...d.data()}}renderHistory()};
+  try{db.collection("days").orderBy("date","desc").limit(60).onSnapshot(onAll)}catch(e){db.collection("days").onSnapshot(onAll)}
+})();
+}
+</script>
+</body>
+</html>
