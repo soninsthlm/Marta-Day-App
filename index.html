@@ -7,21 +7,21 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
 <link rel="apple-touch-icon" href="img/icon-180.png">
-<meta name="theme-color" content="#FFA41B">
+<meta name="theme-color" content="#F28A2E">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Marta">
-<meta name="claude:search" content="A phone-first daily routine tracker for a kitten. Tap each task as it is done (meals, water, litter, evening play and wind-down, brushing, pee, poop and a quiet night), see who did it and when, undo a mistaken tap, and add photos to any task. Shows which task is due next, recent days as a dot grid, a weekly care list (ears, eyes, catnip, nails, litter, weigh-in) with when each was last done, a weight log and a short list of warning signs. Like a habit tracker or pet care log, in warm mango orange under a photo of the cat.">
+<meta name="claude:search" content="A phone-first daily routine tracker for a kitten. Tap each task as it is done (meals, water, litter, evening play and wind-down, brushing, pee, poop and a quiet night), see who did it and when, undo a mistaken tap, and add photos to any task. Shows which task is due next, recent days as a dot grid, a care list with icons (ears, eyes, nose, teeth, nails, catnip, litter, weigh-in, vaccination, vet check-up, deworming, flea and tick, medicine) with when each was last done, a weight log and a short list of warning signs. Like a habit tracker or pet care log, in warm mango orange under a photo of the cat.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Trocchi&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* Marta design system v1 tokens: see the "Marta design system" artifact */
+/* Marta design system v2 tokens (Mango Glow): see the "Marta design system" artifact */
 :root{color-scheme:light dark;
---bg:light-dark(#F5F5F5,#060606);--surface:light-dark(#FFFFFF,#181818);--surface-2:light-dark(#EFEFEF,#232323);
---ink:light-dark(#181818,#FCFCFC);--ink-muted:light-dark(#6B6B6B,#A3A3A3);--line:light-dark(#DEDEDE,#333333);
---mango-300:#FFC24B;--mango-500:#FFA41B;--mango-700:#FF8A00;--on-mango:#1B1716;
---mango-ink:light-dark(#9A4A00,#FFC24B);--mango-soft:light-dark(rgba(255,164,27,.18),rgba(255,164,27,.16));
---night:#181818;--danger:light-dark(#D92D20,#FF6B5E);
+--bg:light-dark(#FFF5DE,#1A1B13);--surface:light-dark(#FFFFFF,#2A2B1F);--surface-2:light-dark(#F5EACB,#36372A);
+--ink:light-dark(#2A2B1F,#FFF5DE);--ink-muted:light-dark(#66654F,#B4B29C);--line:light-dark(#E6DCC0,#45463A);
+--mango-300:#F0B93F;--mango-500:#F28A2E;--on-mango:#2A2B1F;--on-mango-veil:rgba(42,43,31,.1);
+--mango-ink:light-dark(#9A4A00,#F0B93F);--mango-soft:light-dark(rgba(242,138,46,.18),rgba(242,138,46,.16));
+--night:#2A2B1F;--leaf:#5D7B35;--olive:#B1A238;--focus:light-dark(#5D7B35,#B1A238);--danger:light-dark(#D92D20,#FF6B5E);
 --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-8:32px;
 --radius-sm:12px;--radius-lg:24px;--radius-pill:999px;
 --shadow-card:0 1px 2px rgba(0,0,0,.05),0 2px 6px rgba(0,0,0,.04);--ease:200ms ease}
@@ -32,23 +32,23 @@ h1,h2,h3{margin:0;font-weight:400}
 h1{font:400 clamp(36px,10vw,44px)/1 Trocchi,Georgia,serif}
 b,strong{font-weight:500}
 button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:2px solid var(--mango-700);outline-offset:2px}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 header :focus-visible{outline-color:var(--night)}
 .hero{position:relative;height:min(36vh,380px);background:var(--night);overflow:hidden}
 @media (max-height:700px){.hero{height:26vh}}
 .hero img{width:100%;height:100%;object-fit:cover;object-position:72% 42%;display:block}
 .ring{position:absolute;right:var(--space-4);bottom:var(--space-4);width:84px;height:84px;background:var(--mango-500);border-radius:50%;box-shadow:0 4px 16px rgba(0,0,0,.3)}
 .ring b{position:absolute;inset:0;display:grid;place-items:center;font:400 22px Trocchi,serif;color:var(--on-mango)}
-header{background:linear-gradient(160deg,var(--mango-300),var(--mango-500) 55%,var(--mango-700));color:var(--on-mango);padding:var(--space-5) var(--space-4) var(--space-6)}
+header{background:linear-gradient(160deg,var(--mango-300),var(--mango-500));color:var(--on-mango);padding:var(--space-5) var(--space-4) var(--space-6)}
 .wrap{max-width:560px;margin:0 auto}
 .date{margin-top:6px;font-weight:500}
-.sync{display:inline-flex;align-items:center;gap:6px;margin-top:var(--space-2);padding:2px 10px;border-radius:var(--radius-pill);background:rgba(27,23,22,.1);font-size:13px;font-weight:500}
+.sync{display:inline-flex;align-items:center;gap:6px;margin-top:var(--space-2);padding:2px 10px;border-radius:var(--radius-pill);background:var(--on-mango-veil);font-size:13px;font-weight:500}
 .sync::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.45}
 .sync.on::before{opacity:1}
 .who{display:flex;gap:var(--space-2);margin-top:var(--space-4);align-items:center;flex-wrap:wrap;border-radius:var(--radius-pill);transition:box-shadow var(--ease)}
 .who.need{box-shadow:0 0 0 3px var(--night);padding-inline:var(--space-3) var(--space-2)}
 .who span{font-size:14px;font-weight:500}
-.pill{min-height:44px;padding:0 var(--space-5);border-radius:var(--radius-pill);border:0;background:rgba(27,23,22,.1);color:var(--on-mango);font-weight:500;transition:background var(--ease),color var(--ease),transform 80ms}
+.pill{min-height:44px;padding:0 var(--space-5);border-radius:var(--radius-pill);border:0;background:var(--on-mango-veil);color:var(--on-mango);font-weight:500;transition:background var(--ease),color var(--ease),transform 80ms}
 .pill:active{transform:scale(.97)}
 .pill[aria-pressed=true]{background:var(--night);color:var(--mango-300)}
 .pill.light{background:rgba(255,255,255,.45);font-size:14px}
@@ -63,7 +63,10 @@ main{padding:var(--space-4) var(--space-4) 96px}
 .task{display:flex;align-items:center;gap:var(--space-3);width:100%;min-height:60px;padding:var(--space-3) var(--space-4);background:var(--surface);border:0;border-radius:var(--radius-sm);box-shadow:var(--shadow-card);text-align:start;transition:background var(--ease),transform 80ms}
 .task:active,.cam:active{transform:scale(.985)}
 .task .tick{width:30px;height:30px;flex:none;border-radius:50%;background:var(--surface-2);display:grid;place-items:center;transition:background var(--ease)}
-.task .t{flex:1}
+.task .t{flex:1;min-width:0}
+.task .ico{width:24px;height:24px;flex:none;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.task.done .ico{stroke:var(--mango-ink)}
+.sub{margin:var(--space-4) 0 var(--space-2);font-size:14px;font-weight:500;color:var(--ink-muted)}
 .task .n{font-weight:500}
 .task .s{font-size:14px;color:var(--ink-muted)}
 .task.done{background:var(--mango-soft);box-shadow:none}
@@ -96,15 +99,15 @@ textarea{min-height:76px;resize:vertical}
 .grid i.y{background:var(--mango-500)}
 .bars{display:grid;gap:var(--space-2)}
 .bar{display:grid;grid-template-columns:5.5em 1fr 4em;gap:var(--space-2);align-items:center;font-size:14px}
-.bar div{height:12px;border-radius:var(--radius-pill);background:linear-gradient(90deg,var(--mango-300),var(--mango-500))}
+.bar div{height:12px;border-radius:var(--radius-pill);background:linear-gradient(90deg,var(--olive),var(--leaf))}
 .bar span:last-child{text-align:end;font-weight:500}
 .alert{box-shadow:inset 0 0 0 2px var(--danger)}
 .alert h3{font-size:16px;font-weight:500;color:var(--danger)}
 /* Vet card: Bachable components (Alert, Card, Button, Chip, Separator, Link) in Marta colours */
-.bds{--accent:var(--mango-500);--accent-hover:var(--mango-700);--accent-foreground:var(--on-mango);--accent-soft:var(--mango-soft);--accent-soft-foreground:var(--mango-ink);
+.bds{--accent:var(--mango-500);--accent-hover:var(--mango-300);--accent-foreground:var(--on-mango);--accent-soft:var(--mango-soft);--accent-soft-foreground:var(--mango-ink);
 --default:var(--surface-2);--default-hover:var(--line);--default-foreground:var(--ink);--default-soft-foreground:var(--ink);
 --danger-soft-foreground:var(--danger);--foreground:var(--ink);--muted:var(--ink-muted);--separator:var(--line);--foreground-link:var(--mango-ink);
---surface-foreground:var(--ink);--radius-panel:var(--radius-lg);--shadow-surface:var(--shadow-card);--ring-focus:0 0 0 2px var(--mango-700);
+--surface-foreground:var(--ink);--radius-panel:var(--radius-lg);--shadow-surface:var(--shadow-card);--ring-focus:0 0 0 2px var(--focus);
 --rounded-full:999px;--rounded-sm:4px;--border-width:1px;--font-sans:Inter,system-ui,sans-serif;
 display:grid;gap:var(--space-3)}
 .bc-tone--default{--tone-soft-fg:var(--default-soft-foreground)}
@@ -154,7 +157,7 @@ display:grid;gap:var(--space-3)}
 .alert ul{margin:6px 0 0;padding-inline-start:20px}
 .status{font-size:13px;color:var(--ink-muted);text-align:center;margin:var(--space-6) 0 var(--space-2)}
 .status a{color:var(--mango-ink);font-weight:500;text-underline-offset:2px}
-.toast{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translate(-50%,140%);visibility:hidden;width:min(528px,calc(100% - 32px));display:flex;align-items:center;gap:var(--space-3);padding:6px 6px 6px var(--space-4);min-height:56px;border-radius:var(--radius-sm);background:var(--night);color:#FCFCFC;font-size:15px;box-shadow:0 6px 24px rgba(0,0,0,.25);transition:transform var(--ease),visibility var(--ease);z-index:5}
+.toast{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translate(-50%,140%);visibility:hidden;width:min(528px,calc(100% - 32px));display:flex;align-items:center;gap:var(--space-3);padding:6px 6px 6px var(--space-4);min-height:56px;border-radius:var(--radius-sm);background:var(--night);color:#FFF5DE;border:1px solid light-dark(transparent,#5A5B4A);font-size:15px;box-shadow:0 6px 24px rgba(0,0,0,.25);transition:transform var(--ease),visibility var(--ease);z-index:5}
 .toast.show{transform:translate(-50%,0);visibility:visible}
 .toast span{flex:1}
 .toast button{min-height:44px;padding:0 var(--space-4);border:0;border-radius:var(--radius-pill);background:var(--mango-300);color:var(--on-mango);font-weight:500}
@@ -183,7 +186,7 @@ display:grid;gap:var(--space-3)}
 <main class="wrap">
   <div id="tasks"></div>
 
-  <h2 class="sec">Weekly care</h2>
+  <h2 class="sec">Care</h2>
   <p class="hint" style="margin:-4px 0 10px">Not every day. Tick it on the day you do it, and it shows when it was last done.</p>
   <div id="weekly"></div>
 
@@ -267,6 +270,9 @@ const fromKey=k=>{const[y,m,d]=k.split("-").map(Number);return new Date(y,m-1,d)
 const todayKey=()=>key(new Date());
 const nowHM=()=>{const n=new Date();return pad(n.getHours())+":"+pad(n.getMinutes())};
 const CAM='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
+const ICONS={"feeder": "<path d=\"M3 14h12l-1.3 4.6A2 2 0 0 1 11.8 20H6.2a2 2 0 0 1-1.9-1.4z\"/><circle cx=\"17\" cy=\"7\" r=\"4\"/><path d=\"M17 5v2l1.5 1\"/>", "water": "<path d=\"M12 3s6 6.4 6 11a6 6 0 0 1-12 0c0-4.6 6-11 6-11z\"/><path d=\"M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5\"/>", "litter": "<path d=\"M3 13h18\"/><path d=\"M5 13l1.2 6.2a1 1 0 0 0 1 .8h9.6a1 1 0 0 0 1-.8L19 13\"/><path d=\"M16.5 3L13 8.5\"/><path d=\"M10.2 7.2l4.6 2.6-1.4 2.2H9.4z\"/>", "meal": "<path d=\"M3 12h18l-1.6 5.6A3 3 0 0 1 16.5 20h-9a3 3 0 0 1-2.9-2.4z\"/><circle cx=\"9\" cy=\"8.5\" r=\"1\"/><circle cx=\"12.5\" cy=\"7\" r=\"1\"/><circle cx=\"15\" cy=\"9.5\" r=\"1\"/>", "brush": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"4.5\" rx=\"1.5\"/><path d=\"M6 9.5V19M9 9.5V19M12 9.5V19M15 9.5V19M18 9.5V19\"/>", "play": "<path d=\"M3 21l9-9\"/><path d=\"M12 12c0-5 4-8.2 9-9-.8 5-4 9-9 9z\"/><path d=\"M12 12l5.5-5.5\"/>", "calm": "<path d=\"M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z\"/>", "pee": "<path d=\"M8 4s4 4.5 4 7.5a4 4 0 0 1-8 0C4 8.5 8 4 8 4z\"/><path d=\"M17 11s3 3.4 3 5.6a3 3 0 0 1-6 0c0-2.2 3-5.6 3-5.6z\"/>", "poop": "<path d=\"M6 20h12a2.5 2.5 0 0 0 0-5H6a2.5 2.5 0 0 0 0 5z\"/><path d=\"M7.5 15a2.5 2.5 0 0 1 0-5h9a2.5 2.5 0 0 1 0 5\"/><path d=\"M9.5 10a2.5 2.5 0 0 1 2.5-4c.8 0 1.5-.8 1.5-2 2 .6 3 2.6 2.4 4.6\"/>", "night": "<path d=\"M4 5h6l-6 7h6\"/><path d=\"M13 12h6l-6 7h6\"/>", "ear": "<path d=\"M5 10L4.5 3l5.2 3.8h4.6L19.5 3 19 10c1.3 1.4 2 3.2 2 5 0 3.9-4 6-9 6s-9-2.1-9-6c0-1.8.7-3.6 2-5z\"/><path d=\"M6.8 6.6l.2 2.6 1.9-1.1zM17.2 6.6l-.2 2.6-1.9-1.1z\"/><path d=\"M9 14h.01M15 14h.01\"/>", "eye": "<path d=\"M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12z\"/><path d=\"M12 8.5c-1 1-1.4 2.2-1.4 3.5s.4 2.5 1.4 3.5c1-1 1.4-2.2 1.4-3.5s-.4-2.5-1.4-3.5z\"/>", "nose": "<path d=\"M8.6 7h6.8a1.2 1.2 0 0 1 .9 2l-3.4 4a1.2 1.2 0 0 1-1.8 0L7.7 9a1.2 1.2 0 0 1 .9-2z\"/><path d=\"M12 13.5V16a2.5 2.5 0 0 1-5 0\"/><path d=\"M12 16a2.5 2.5 0 0 0 5 0\"/>", "teeth": "<path d=\"M7.5 3C5.3 3 3.5 4.8 3.5 7.2c0 3 1.6 5 2.1 8 .4 2.2.9 5.8 2.4 5.8s1.6-4 4-4 2.5 4 4 4 2-3.6 2.4-5.8c.5-3 2.1-5 2.1-8C20.5 4.8 18.7 3 16.5 3c-2 0-2.8 1-4.5 1S9.5 3 7.5 3z\"/>", "nails": "<path d=\"M7 16.5c0-3 2.2-5.5 5-5.5s5 2.5 5 5.5c0 2-1.4 3.5-3.2 3.5-.7 0-1.2-.4-1.8-.4s-1.1.4-1.8.4C8.4 20 7 18.5 7 16.5z\"/><circle cx=\"5.5\" cy=\"10.5\" r=\"2\"/><circle cx=\"12\" cy=\"6.5\" r=\"2\"/><circle cx=\"18.5\" cy=\"10.5\" r=\"2\"/><path d=\"M4.6 7.2L4 5.6M12 3.5V2M19.4 7.2l.6-1.6\"/>", "weight": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"3\"/><path d=\"M8 11a4 4 0 0 1 8 0\"/><path d=\"M12 11l1.6-2.2\"/>", "vaccine": "<path d=\"M18 2l4 4M17 7l3-3M19 9L8.7 19.3a1 1 0 0 1-1.4 0l-2.6-2.6a1 1 0 0 1 0-1.4L15 5M9 11l4 4M5 19l-3 3M14 4l6 6\"/>", "vet": "<path d=\"M11 2v2M5 2v2M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1\"/><path d=\"M8 15a6 6 0 0 0 12 0v-3\"/><circle cx=\"20\" cy=\"10\" r=\"2\"/>", "deworm": "<rect x=\"2.5\" y=\"8.5\" width=\"19\" height=\"7\" rx=\"3.5\" transform=\"rotate(-45 12 12)\"/><path d=\"M9.5 9.5l5 5\"/>", "flea": "<path d=\"M12 3l7 3v5c0 5-3.4 8.4-7 10-3.6-1.6-7-5-7-10V6z\"/><ellipse cx=\"12\" cy=\"12.5\" rx=\"2\" ry=\"2.6\"/><path d=\"M9 10.5l1.2.8M15 10.5l-1.2.8M9 15l1.2-.8M15 15l-1.2-.8\"/>", "medicine": "<rect x=\"6\" y=\"3\" width=\"12\" height=\"4\" rx=\"1\"/><path d=\"M7 7h10v12a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2z\"/><path d=\"M9.5 14h5M12 11.5v5\"/>"};
+const ico=k=>ICONS[k]?`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICONS[k]}</svg>`:"";
+const TIC={m1:"feeder",water:"water",lit1:"litter",m2:"meal",brush:"brush",play1:"play",play2:"play",m3:"meal",lit2:"litter",feed:"feeder",calm:"calm",pee:"pee",poop:"poop",night:"night"};
 let assets=null,uploading={},camKey="",lbAt=null,last=null,toastT=0;
 let day=todayKey(),cur={},all={},db=null,unsubDay=null;
 let who="";try{who=localStorage.getItem("marta-who")||""}catch(e){}
@@ -300,7 +306,7 @@ function renderTasks(){
     let s=t.s;
     if(v)s=`Done ${esc(v.at)}${v.by?" by "+esc(v.by):""}`;
     const ph=(cur["ph_"+t.k]||[]).map((p,i)=>`<button class="th" data-k="${t.k}" data-i="${i}" aria-label="Open photo ${i+1} for ${t.n}"><img src="/_blob/${esc(p.id)}" alt="" loading="lazy"></button>`).join("")+(uploading[t.k]?`<span class="up">Uploading…</span>`:"");
-    html+=`<div class="trow"><button class="task${v?" done":""}" data-k="${t.k}" aria-pressed="${!!v}"><span class="tick"></span><span class="t"><span class="n">${t.n}</span><br><span class="s">${s}</span></span>${chipFor(t)}</button><button class="cam" data-k="${t.k}" aria-label="Add photo for ${t.n}">${CAM}</button><div class="thumbs">${ph}</div></div>`;
+    html+=`<div class="trow"><button class="task${v?" done":""}" data-k="${t.k}" aria-pressed="${!!v}"><span class="tick"></span>${ico(TIC[t.k])}<span class="t"><span class="n">${t.n}</span><br><span class="s">${s}</span></span>${chipFor(t)}</button><button class="cam" data-k="${t.k}" aria-label="Add photo for ${t.n}">${CAM}</button><div class="thumbs">${ph}</div></div>`;
   }
   $("tasks").innerHTML=html;
   renderPhotos();renderWeekly();
@@ -316,12 +322,19 @@ function renderTasks(){
 }
 
 const WEEKLY=[
- {k:"w_ear",n:"Ear check",s:"Weekly. Clean the outer ear only if dirty, with a Vet's Best ear finger pad. Never push into the canal",every:7},
- {k:"w_eye",n:"Eye wipe",s:"Only when needed: crust or tear stains. A fresh Vet's Best eye pad for each eye, wipe away from the eye",every:0},
- {k:"w_nip",n:"Catnip spray",s:"Daytime only, a few times a week, on a post or toy. Not in the evening",every:3},
- {k:"w_nail",n:"Nail trim",s:"Every 1 to 2 weeks, only the clear tips",every:14},
- {k:"w_lit",n:"Full litter change",s:"Every 2 to 3 weeks: empty, wash the box with mild soap, refill",every:14},
- {k:"weight",n:"Weigh-in",s:"Weekly, same day and time. Enter it under Weight below",every:7,weigh:true}
+ {k:"w_ear",ic:"ear",g:"Grooming and home",n:"Ear check",s:"Weekly. Clean the outer ear only if dirty, with a Vet's Best ear finger pad. Never push into the canal",every:7},
+ {k:"w_eye",ic:"eye",n:"Eye wipe",s:"Only when needed: crust or tear stains. A fresh Vet's Best eye pad for each eye, wipe away from the eye",every:0},
+ {k:"w_nose",ic:"nose",n:"Nose clean",s:"Only when needed: soften dry crust with a soft damp cloth. If her nose keeps running or she sneezes a lot, call the vet",every:0},
+ {k:"w_teeth",ic:"teeth",n:"Teeth",s:"A few times a week with cat toothpaste only. Be gentle while her adult teeth come in, and tell the vet about red gums or a baby tooth left behind",every:3},
+ {k:"w_nail",ic:"nails",n:"Nail trim",s:"Every 1 to 2 weeks, only the clear tips",every:14},
+ {k:"w_nip",ic:"play",n:"Catnip spray",s:"Daytime only, a few times a week, on a post or toy. Not in the evening",every:3},
+ {k:"w_lit",ic:"litter",n:"Full litter change",s:"Every 2 to 3 weeks: empty, wash the box with mild soap, refill",every:14},
+ {k:"weight",ic:"weight",n:"Weigh-in",s:"Weekly, same day and time. Enter it under Weight below",every:7,weigh:true},
+ {k:"w_vacc",ic:"vaccine",g:"Vet and treatments",n:"Vaccination",s:"Kitten doses done September 2026. The vet sets the booster date. Keep the record for Folksam",every:0},
+ {k:"w_vet",ic:"vet",n:"Vet check-up",s:"Once a year or when booked. Ask about neutering and a heart check at the next visit",every:0},
+ {k:"w_deworm",ic:"deworm",n:"Deworming",s:"Only when the vet advises. Indoor cats here are usually stool-tested, not treated by routine",every:0},
+ {k:"w_flea",ic:"flea",n:"Flea and tick",s:"Indoor cats rarely need it. Check her coat when brushing. Ask the vet first and never use a dog product",every:0},
+ {k:"w_med",ic:"medicine",n:"Medicine given",s:"Only what the vet prescribed, as the label says. Tick it each time",every:0}
 ];
 function lastDone(w){
   const has=v=>w.weigh?typeof v==="number":!!v;
@@ -329,14 +342,18 @@ function lastDone(w){
   const d=Object.keys(all).filter(k=>k<=t&&has(all[k]?.[w.k])).sort().pop();
   return d?Math.round((fromKey(t)-fromKey(d))/864e5):null;
 }
+function lastDate(w){
+  const t=todayKey(),d=Object.keys(all).filter(k=>k<=t&&!!all[k]?.[w.k]).sort().pop();
+  return d?fromKey(d).toLocaleDateString("en-GB",{day:"numeric",month:"short"}):"";
+}
 function renderWeekly(){
   $("weekly").innerHTML=WEEKLY.map(w=>{
     const on=w.weigh?typeof cur.weight==="number":!!cur[w.k];
     const ago=lastDone(w);
-    const when=ago===null?"Not done yet":ago===0?"Last done today":ago===1?"Last done yesterday":`Last done ${ago} days ago`;
+    const when=ago===null?"Not done yet":ago===0?"Last done today":ago===1?"Last done yesterday":ago>30?"Last done "+lastDate(w):`Last done ${ago} days ago`;
     const due=w.every&&(ago===null||ago>=w.every)&&!on;
     const by=!w.weigh&&cur[w.k]?.by?` · ${esc(cur[w.k].at)} by ${esc(cur[w.k].by)}`:"";
-    return `<div class="trow"><button class="task${on?" done":""}" data-w="${w.k}" aria-pressed="${on}"><span class="tick"></span><span class="t"><span class="n">${w.n}</span><br><span class="s">${w.s}</span><br><span class="s" style="font-weight:500">${when}${by}</span></span>${due?'<span class="chip due">Due</span>':""}</button></div>`;
+    return `${w.g?`<h3 class="sub">${w.g}</h3>`:""}<div class="trow"><button class="task${on?" done":""}" data-w="${w.k}" aria-pressed="${on}"><span class="tick"></span>${ico(w.ic)}<span class="t"><span class="n">${w.n}</span><br><span class="s">${w.s}</span><br><span class="s" style="font-weight:500">${when}${by}</span>${due?' <span class="chip due">Due</span>':""}</span></button></div>`;
   }).join("");
 }
 function renderHistory(){
