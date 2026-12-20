@@ -155,6 +155,10 @@ display:grid;gap:var(--space-3)}
 .bc-button--icon{width:44px;padding:0;flex:none}
 @media (prefers-reduced-motion:reduce){.bc-button{transition:none}}
 .alert ul{margin:6px 0 0;padding-inline-start:20px}
+.btn{min-height:44px;padding:0 var(--space-5);border-radius:var(--radius-pill);border:0;font-weight:500;background:var(--surface-2);color:var(--ink)}
+.btn.pri{background:var(--mango-500);color:var(--on-mango)}
+.btn[hidden],#gsSec[hidden]{display:none}
+.gs-acts{display:flex;gap:var(--space-2);flex-wrap:wrap;margin-top:var(--space-3)}
 .status{font-size:13px;color:var(--ink-muted);text-align:center;margin:var(--space-6) 0 var(--space-2)}
 .status a{color:var(--mango-ink);font-weight:500;text-underline-offset:2px}
 .toast{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translate(-50%,140%);visibility:hidden;width:min(528px,calc(100% - 32px));display:flex;align-items:center;gap:var(--space-3);padding:6px 6px 6px var(--space-4);min-height:56px;border-radius:var(--radius-sm);background:var(--night);color:#FFF5DE;border:1px solid light-dark(transparent,#5A5B4A);font-size:15px;box-shadow:0 6px 24px rgba(0,0,0,.25);transition:transform var(--ease),visibility var(--ease);z-index:5}
@@ -238,7 +242,17 @@ display:grid;gap:var(--space-3)}
     </div>
   </div>
 
+  <section id="gsSec" hidden>
+    <h2 class="sec">Google Sheet sync</h2>
+    <div class="card">
+      <p class="hint" style="margin-top:0">Connect this link to your shared Google Sheet so Son and Ema see the same ticks here and in Claude. Paste the web app link from the sheet's Apps Script. It ends in /exec. Keep it private: anyone with it can add ticks.</p>
+      <label for="gsUrl">Web app link</label>
+      <input id="gsUrl" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://script.google.com/macros/s/…/exec">
+      <div class="gs-acts"><button class="btn pri" id="gsSave">Connect</button><button class="btn" id="gsOff" hidden>Disconnect</button></div>
+    </div>
+  </section>
   <p class="status" id="status"></p>
+  <p class="status" id="gsStatus" hidden style="margin-top:0"></p>
   <input type="file" id="file" accept="image/*" hidden>
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite"><span id="toastMsg"></span><button id="undo" hidden>Undo</button></div>
@@ -372,16 +386,109 @@ function renderHistory(){
 /* storage: shared db when available, this phone only otherwise */
 const local={get(){try{return JSON.parse(localStorage.getItem("marta-days")||"{}")}catch(e){return{}}},put(o){try{localStorage.setItem("marta-days",JSON.stringify(o))}catch(e){}}};
 async function save(fields){
+  const now=Date.now();for(const k of Object.keys(fields))if(SKS.has(k))fields["u_"+k]=now;
   Object.assign(cur,fields);all[day]={...cur};renderTasks();renderHistory();
   if(db){
     const ref=db.doc("days/"+day);
     try{await ref.update(fields)}catch(e){try{await ref.set({date:day,...cur})}catch(e2){toast("Could not save. Check your connection.")}}
   }else{const o=local.get();o[day]={...cur};local.put(o)}
+  gsSoon();
 }
 function watchDay(){
   if(unsubDay){unsubDay();unsubDay=null}
   cur={...(all[day]||{})};renderTasks();
   if(db)unsubDay=db.doc("days/"+day).onSnapshot(s=>{cur=s.exists?{...s.data()}:{};all[day]={...cur};renderTasks();renderHistory()});
+}
+
+/* Google Sheet sync. The sheet's Sync tab holds one row per day and item:
+   Date | Key | Value | By | Updated | Activity | Type | Group.
+   For each day and item the row with the newest Updated time wins; an untick is an empty Value. */
+const SHEET_ID="",SYNC_TAB=3;
+const GROUP={};{let g="";for(const w of WEEKLY){g=w.g||g;GROUP[w.k]=g}}
+const SK=[...TASKS.map(t=>t.k),...WEEKLY.filter(w=>!w.weigh).map(w=>w.k),"weight","note"],SKS=new Set(SK);
+const isTick=k=>k!=="weight"&&k!=="note";
+function meta(k){const t=TASKS.find(x=>x.k===k);if(t)return[t.n,"Daily",t.g];const w=WEEKLY.find(x=>x.k===k);if(w)return[w.n,"Care",GROUP[k]];return k==="weight"?["Weight (kg)","Weight",""]:["Note","Note",""]}
+function rowOf(d,k,doc,u){const v=doc[k];return[d,k,isTick(k)?(v?.at||""):k==="weight"?(typeof v==="number"?String(v):""):String(v??""),(isTick(k)?v?.by:"")||who||"",u,...meta(k)]}
+function valOf(k,r){return isTick(k)?(r[2]?{at:r[2],by:r[3]}:null):k==="weight"?(r[2]!==""&&isFinite(+r[2])?+r[2]:null):r[2]}
+const since=()=>{const d=new Date();d.setDate(d.getDate()-60);return key(d)};
+function reconcile(rows){
+  const s=since(),best={},push=[],patch={};
+  for(const r of rows){if(!r||!(r[0]>=s)||!SKS.has(r[1]))continue;const u=+r[4]||0,id=r[0]+"|"+r[1];if(!best[id]||u>best[id].u)best[id]={r,u}}
+  for(const id in best){const{r,u}=best[id],doc=all[r[0]]||{};if(u>(+doc["u_"+r[1]]||0)){const p=patch[r[0]]??={};p[r[1]]=valOf(r[1],r);p["u_"+r[1]]=u}}
+  for(const d in all){
+    if(d<s)continue;const doc=all[d];
+    for(const k of SK){
+      if(!(k in doc))continue;
+      let u=+doc["u_"+k]||0;const b=best[d+"|"+k];
+      if(!u){if(b||doc[k]==null||doc[k]==="")continue;u=Date.now();(patch[d]??={})["u_"+k]=u}
+      if(!b||u>b.u)push.push({row:rowOf(d,k,doc,u),at:b?.r.i})
+    }
+  }
+  return{push,patch};
+}
+async function applyPatch(patch){
+  const ds=Object.keys(patch);if(!ds.length)return;
+  for(const d of ds){all[d]={...(all[d]||{}),...patch[d]};if(d===day)cur={...all[d]}}
+  if(db){for(const d of ds){const ref=db.doc("days/"+d);try{await ref.update(patch[d])}catch(e){try{await ref.set({date:d,...all[d]})}catch(e2){}}}}
+  else{const o=local.get();for(const d of ds)o[d]=all[d];local.put(o)}
+  renderTasks();renderHistory();
+}
+const viaScript=url=>({poll:60000,
+  async pull(){const r=await fetch(url+(url.includes("?")?"&":"?")+"since="+since());if(!r.ok)throw Error("HTTP "+r.status);const j=await r.json();if(!j.ok)throw Error(j.error||"sheet error");return j.rows||[]},
+  async push(items){const r=await fetch(url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({rows:items.map(x=>x.row),since:since()})});if(!r.ok)throw Error("HTTP "+r.status);const j=await r.json();if(!j.ok)throw Error(j.error||"sheet error")}
+});
+const viaConnector=mcp=>({poll:120000,
+  async pull(){
+    const res=await mcp.callTool("Google Sheets","get_values",{spreadsheetId:SHEET_ID,range:"Sync!A2:H"});
+    let p=res?.payload;if(typeof p==="string")p=JSON.parse(p);p=p?.content??p;
+    return(p?.values||[]).map((r,i)=>{const a=[0,1,2,3,4,5,6,7].map(j=>String(r?.[j]??""));a[4]=+a[4]||0;a.i=i+1;return a});
+  },
+  async push(items){
+    const row=r=>({values:r.map(v=>typeof v==="number"?{userEnteredValue:{numberValue:v}}:{userEnteredValue:{stringValue:String(v)}})});
+    const reqs=items.filter(x=>x.at).map(x=>({updateCells:{start:{sheetId:SYNC_TAB,rowIndex:x.at,columnIndex:0},rows:[row(x.row)],fields:"userEnteredValue"}}));
+    const add=items.filter(x=>!x.at);if(add.length)reqs.push({appendCells:{sheetId:SYNC_TAB,rows:add.map(x=>row(x.row)),fields:"userEnteredValue"}});
+    if(reqs.length)await mcp.callTool("Google Sheets","update_spreadsheet",{spreadsheetId:SHEET_ID,requests:reqs});
+  }
+});
+let gs=null,gsBusy=false,gsAgain=false,gsT=0,gsPoll=0;
+function gsShow(txt){$("gsStatus").hidden=!txt;$("gsStatus").textContent=txt||""}
+async function gsRun(){
+  if(!gs)return;if(gsBusy){gsAgain=true;return}gsBusy=true;const g=gs;
+  try{
+    const{push,patch}=reconcile(await g.pull());
+    await applyPatch(patch);
+    if(push.length)await g.push(push);
+    if(gs===g)gsShow("Google Sheet synced at "+nowHM());
+    if(!db&&gs===g)sync(true,"Shared through Google Sheet");
+  }catch(e){
+    if(gs===g){
+      if(e?.retryable===false){gs=null;gsShow("Google Sheet sync is off here. Connect Google Sheets in Claude to turn it on.")}
+      else gsShow("Couldn't reach the Google Sheet. Your ticks are saved and will sync when it's back.");
+    }
+  }
+  gsBusy=false;if(gsAgain){gsAgain=false;gsRun()}
+}
+function gsSoon(){if(!gs)return;clearTimeout(gsT);gsT=setTimeout(gsRun,1500)}
+function gsStart(g){gs=g;clearInterval(gsPoll);if(!g)return;gsPoll=setInterval(()=>{if(document.visibilityState==="visible")gsRun()},g.poll);gsRun()}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")gsRun()});
+const gsUrl=()=>{try{return localStorage.getItem("marta-sheet")||""}catch(e){return""}};
+function gsSetup(){
+  $("gsSec").hidden=false;const u=gsUrl();$("gsUrl").value=u;$("gsOff").hidden=!u;
+  if(u){$("status").textContent="Shared with Ema through the Google Sheet.";gsShow("Connecting to the Google Sheet…");gsStart(viaScript(u))}
+}
+$("gsSave").addEventListener("click",()=>{
+  const u=$("gsUrl").value.trim();
+  if(!/^https:\/\/script\.google(usercontent)?\.com\/\S+$/.test(u)){toast("Paste the web app link. It starts with https://script.google.com");$("gsUrl").focus();return}
+  try{localStorage.setItem("marta-sheet",u)}catch(e){}
+  $("gsOff").hidden=false;$("status").textContent="Shared with Ema through the Google Sheet.";gsShow("Connecting to the Google Sheet…");gsStart(viaScript(u));
+});
+$("gsOff").addEventListener("click",()=>{
+  try{localStorage.removeItem("marta-sheet")}catch(e){}
+  gsStart(null);$("gsUrl").value="";$("gsOff").hidden=true;gsShow("");sync(false,"This phone only");toast("Google Sheet disconnected. Ticks stay on this phone.");
+});
+async function gsConnector(){
+  if(!SHEET_ID)return;let m=null;try{m=await window.claude.use("mcp")}catch(e){}
+  if(m)gsStart(viaConnector(m));
 }
 function go(k){day=k;last=null;$("toast").classList.remove("show");watchDay()}
 
@@ -456,10 +563,11 @@ const timer=setTimeout(()=>{if(!db)sync(false,"This phone only")},10000);
   try{assets=db?await window.claude.use("assets"):null}catch(e){assets=null}
   document.body.classList.toggle("no-assets",!assets);renderPhotos();
   clearTimeout(timer);
-  if(!db){sync(false,"This phone only");$("status").innerHTML='Saved on this phone only. <a href="https://claude.ai/artifact/6s2R3BFkdJpYU3RpsaXQcb">Open the shared log in Claude</a> to log together with Ema.<br>On iPhone, add this page to your Home Screen so Safari keeps the log.';return}
+  if(!db){sync(false,"This phone only");$("status").innerHTML='Saved on this phone only. <a href="https://claude.ai/artifact/6s2R3BFkdJpYU3RpsaXQcb">Open the shared log in Claude</a> to log together with Ema.<br>On iPhone, add this page to your Home Screen so Safari keeps the log.';gsSetup();return}
   sync(true,"Shared with Ema and Son");
   watchDay();
-  const onAll=s=>{for(const d of s.docs){all[d.id||d.data().date]={...d.data()}}renderHistory()};
+  let first=true;
+  const onAll=s=>{for(const d of s.docs){all[d.id||d.data().date]={...d.data()}}renderHistory();if(first){first=false;gsConnector()}};
   try{db.collection("days").orderBy("date","desc").limit(60).onSnapshot(onAll)}catch(e){db.collection("days").onSnapshot(onAll)}
 })();
 }
