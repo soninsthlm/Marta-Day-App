@@ -7,7 +7,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
 <link rel="apple-touch-icon" href="img/icon-180.png">
-<meta name="theme-color" content="#FFA41B">
+<meta name="theme-color" content="#F28A2E">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Marta">
@@ -15,13 +15,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Trocchi&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* Marta design system v1 tokens: see the "Marta design system" artifact */
+/* Marta design system v2 tokens (Mango Glow): see the "Marta design system" artifact */
 :root{color-scheme:light dark;
---bg:light-dark(#F5F5F5,#060606);--surface:light-dark(#FFFFFF,#181818);--surface-2:light-dark(#EFEFEF,#232323);
---ink:light-dark(#181818,#FCFCFC);--ink-muted:light-dark(#6B6B6B,#A3A3A3);--line:light-dark(#DEDEDE,#333333);
---mango-300:#FFC24B;--mango-500:#FFA41B;--mango-700:#FF8A00;--on-mango:#1B1716;
---mango-ink:light-dark(#9A4A00,#FFC24B);--mango-soft:light-dark(rgba(255,164,27,.18),rgba(255,164,27,.16));
---night:#181818;--danger:light-dark(#D92D20,#FF6B5E);
+--bg:light-dark(#FFF5DE,#1A1B13);--surface:light-dark(#FFFFFF,#2A2B1F);--surface-2:light-dark(#F5EACB,#36372A);
+--ink:light-dark(#2A2B1F,#FFF5DE);--ink-muted:light-dark(#66654F,#B4B29C);--line:light-dark(#E6DCC0,#45463A);
+--mango-300:#F0B93F;--mango-500:#F28A2E;--on-mango:#2A2B1F;--on-mango-veil:rgba(42,43,31,.1);
+--mango-ink:light-dark(#9A4A00,#F0B93F);--mango-soft:light-dark(rgba(242,138,46,.18),rgba(242,138,46,.16));
+--night:#2A2B1F;--leaf:#5D7B35;--olive:#B1A238;--focus:light-dark(#5D7B35,#B1A238);--danger:light-dark(#D92D20,#FF6B5E);
 --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-8:32px;
 --radius-sm:12px;--radius-lg:24px;--radius-pill:999px;
 --shadow-card:0 1px 2px rgba(0,0,0,.05),0 2px 6px rgba(0,0,0,.04);--ease:200ms ease}
@@ -32,23 +32,23 @@ h1,h2,h3{margin:0;font-weight:400}
 h1{font:400 clamp(36px,10vw,44px)/1 Trocchi,Georgia,serif}
 b,strong{font-weight:500}
 button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:2px solid var(--mango-700);outline-offset:2px}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 header :focus-visible{outline-color:var(--night)}
 .hero{position:relative;height:min(36vh,380px);background:var(--night);overflow:hidden}
 @media (max-height:700px){.hero{height:26vh}}
 .hero img{width:100%;height:100%;object-fit:cover;object-position:72% 42%;display:block}
 .ring{position:absolute;right:var(--space-4);bottom:var(--space-4);width:84px;height:84px;background:var(--mango-500);border-radius:50%;box-shadow:0 4px 16px rgba(0,0,0,.3)}
 .ring b{position:absolute;inset:0;display:grid;place-items:center;font:400 22px Trocchi,serif;color:var(--on-mango)}
-header{background:linear-gradient(160deg,var(--mango-300),var(--mango-500) 55%,var(--mango-700));color:var(--on-mango);padding:var(--space-5) var(--space-4) var(--space-6)}
+header{background:linear-gradient(160deg,var(--mango-300),var(--mango-500));color:var(--on-mango);padding:var(--space-5) var(--space-4) var(--space-6)}
 .wrap{max-width:560px;margin:0 auto}
 .date{margin-top:6px;font-weight:500}
-.sync{display:inline-flex;align-items:center;gap:6px;margin-top:var(--space-2);padding:2px 10px;border-radius:var(--radius-pill);background:rgba(27,23,22,.1);font-size:13px;font-weight:500}
+.sync{display:inline-flex;align-items:center;gap:6px;margin-top:var(--space-2);padding:2px 10px;border-radius:var(--radius-pill);background:var(--on-mango-veil);font-size:13px;font-weight:500}
 .sync::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.45}
 .sync.on::before{opacity:1}
 .who{display:flex;gap:var(--space-2);margin-top:var(--space-4);align-items:center;flex-wrap:wrap;border-radius:var(--radius-pill);transition:box-shadow var(--ease)}
 .who.need{box-shadow:0 0 0 3px var(--night);padding-inline:var(--space-3) var(--space-2)}
 .who span{font-size:14px;font-weight:500}
-.pill{min-height:44px;padding:0 var(--space-5);border-radius:var(--radius-pill);border:0;background:rgba(27,23,22,.1);color:var(--on-mango);font-weight:500;transition:background var(--ease),color var(--ease),transform 80ms}
+.pill{min-height:44px;padding:0 var(--space-5);border-radius:var(--radius-pill);border:0;background:var(--on-mango-veil);color:var(--on-mango);font-weight:500;transition:background var(--ease),color var(--ease),transform 80ms}
 .pill:active{transform:scale(.97)}
 .pill[aria-pressed=true]{background:var(--night);color:var(--mango-300)}
 .pill.light{background:rgba(255,255,255,.45);font-size:14px}
@@ -96,15 +96,15 @@ textarea{min-height:76px;resize:vertical}
 .grid i.y{background:var(--mango-500)}
 .bars{display:grid;gap:var(--space-2)}
 .bar{display:grid;grid-template-columns:5.5em 1fr 4em;gap:var(--space-2);align-items:center;font-size:14px}
-.bar div{height:12px;border-radius:var(--radius-pill);background:linear-gradient(90deg,var(--mango-300),var(--mango-500))}
+.bar div{height:12px;border-radius:var(--radius-pill);background:linear-gradient(90deg,var(--olive),var(--leaf))}
 .bar span:last-child{text-align:end;font-weight:500}
 .alert{box-shadow:inset 0 0 0 2px var(--danger)}
 .alert h3{font-size:16px;font-weight:500;color:var(--danger)}
 /* Vet card: Bachable components (Alert, Card, Button, Chip, Separator, Link) in Marta colours */
-.bds{--accent:var(--mango-500);--accent-hover:var(--mango-700);--accent-foreground:var(--on-mango);--accent-soft:var(--mango-soft);--accent-soft-foreground:var(--mango-ink);
+.bds{--accent:var(--mango-500);--accent-hover:var(--mango-300);--accent-foreground:var(--on-mango);--accent-soft:var(--mango-soft);--accent-soft-foreground:var(--mango-ink);
 --default:var(--surface-2);--default-hover:var(--line);--default-foreground:var(--ink);--default-soft-foreground:var(--ink);
 --danger-soft-foreground:var(--danger);--foreground:var(--ink);--muted:var(--ink-muted);--separator:var(--line);--foreground-link:var(--mango-ink);
---surface-foreground:var(--ink);--radius-panel:var(--radius-lg);--shadow-surface:var(--shadow-card);--ring-focus:0 0 0 2px var(--mango-700);
+--surface-foreground:var(--ink);--radius-panel:var(--radius-lg);--shadow-surface:var(--shadow-card);--ring-focus:0 0 0 2px var(--focus);
 --rounded-full:999px;--rounded-sm:4px;--border-width:1px;--font-sans:Inter,system-ui,sans-serif;
 display:grid;gap:var(--space-3)}
 .bc-tone--default{--tone-soft-fg:var(--default-soft-foreground)}
@@ -154,7 +154,7 @@ display:grid;gap:var(--space-3)}
 .alert ul{margin:6px 0 0;padding-inline-start:20px}
 .status{font-size:13px;color:var(--ink-muted);text-align:center;margin:var(--space-6) 0 var(--space-2)}
 .status a{color:var(--mango-ink);font-weight:500;text-underline-offset:2px}
-.toast{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translate(-50%,140%);visibility:hidden;width:min(528px,calc(100% - 32px));display:flex;align-items:center;gap:var(--space-3);padding:6px 6px 6px var(--space-4);min-height:56px;border-radius:var(--radius-sm);background:var(--night);color:#FCFCFC;font-size:15px;box-shadow:0 6px 24px rgba(0,0,0,.25);transition:transform var(--ease),visibility var(--ease);z-index:5}
+.toast{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translate(-50%,140%);visibility:hidden;width:min(528px,calc(100% - 32px));display:flex;align-items:center;gap:var(--space-3);padding:6px 6px 6px var(--space-4);min-height:56px;border-radius:var(--radius-sm);background:var(--night);color:#FFF5DE;border:1px solid light-dark(transparent,#5A5B4A);font-size:15px;box-shadow:0 6px 24px rgba(0,0,0,.25);transition:transform var(--ease),visibility var(--ease);z-index:5}
 .toast.show{transform:translate(-50%,0);visibility:visible}
 .toast span{flex:1}
 .toast button{min-height:44px;padding:0 var(--space-4);border:0;border-radius:var(--radius-pill);background:var(--mango-300);color:var(--on-mango);font-weight:500}
