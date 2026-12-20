@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Marta's day</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<meta name="theme-color" content="#FFA41B">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Marta">
 <meta name="claude:search" content="A phone-first daily routine tracker for a kitten. Tap each task as it is done (meals, water, litter, evening play and wind-down, brushing, pee, poop and a quiet night), see who did it and when, undo a mistaken tap, and add photos to any task. Shows which task is due next, recent days as a dot grid, a weekly care list (ears, eyes, catnip, nails, litter, weigh-in) with when each was last done, a weight log and a short list of warning signs. Like a habit tracker or pet care log, in warm mango orange under a photo of the cat.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Trocchi&family=Inter:wght@400;500&display=swap" rel="stylesheet">
@@ -95,6 +102,7 @@ textarea{min-height:76px;resize:vertical}
 .alert h3{font-size:16px;font-weight:500;color:var(--danger)}
 .alert ul{margin:6px 0 0;padding-inline-start:20px}
 .status{font-size:13px;color:var(--ink-muted);text-align:center;margin:var(--space-6) 0 var(--space-2)}
+.status a{color:var(--mango-ink);font-weight:500;text-underline-offset:2px}
 .toast{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translate(-50%,140%);visibility:hidden;width:min(528px,calc(100% - 32px));display:flex;align-items:center;gap:var(--space-3);padding:6px 6px 6px var(--space-4);min-height:56px;border-radius:var(--radius-sm);background:var(--night);color:#FCFCFC;font-size:15px;box-shadow:0 6px 24px rgba(0,0,0,.25);transition:transform var(--ease),visibility var(--ease);z-index:5}
 .toast.show{transform:translate(-50%,0);visibility:visible}
 .toast span{flex:1}
@@ -359,13 +367,15 @@ const timer=setTimeout(()=>{if(!db)sync(false,"This phone only")},10000);
   try{assets=db?await window.claude.use("assets"):null}catch(e){assets=null}
   document.body.classList.toggle("no-assets",!assets);renderPhotos();
   clearTimeout(timer);
-  if(!db){sync(false,"This phone only");$("status").textContent="Open in Claude, signed in, to share the log with Ema.";return}
+  if(!db){sync(false,"This phone only");$("status").innerHTML='Saved on this phone only. <a href="https://claude.ai/artifact/6s2R3BFkdJpYU3RpsaXQcb">Open the shared log in Claude</a> to log together with Ema.<br>On iPhone, add this page to your Home Screen so Safari keeps the log.';return}
   sync(true,"Shared with Ema and Son");
   watchDay();
   const onAll=s=>{for(const d of s.docs){all[d.id||d.data().date]={...d.data()}}renderHistory()};
   try{db.collection("days").orderBy("date","desc").limit(60).onSnapshot(onAll)}catch(e){db.collection("days").onSnapshot(onAll)}
 })();
 }
+/* offline + installable, for the GitHub Pages copy only (never inside Claude) */
+if("serviceWorker" in navigator&&(/\.github\.io$/.test(location.hostname)||["localhost","127.0.0.1"].includes(location.hostname)))navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
 </body>
 </html>

@@ -13,7 +13,12 @@ Open it there, signed in to Claude, to log together with Ema and Son. That is th
 
 ## What works outside Claude
 
-This repo holds the same `index.html` as a copy. It relies on Claude's artifact platform for two things:
+This repo holds a copy of the app, published with GitHub Pages at
+**https://soninsthlm.github.io/Marta-Day-App/**
+
+The copy matches the live artifact except for three additions that only switch on outside Claude: it installs to the Home Screen (`manifest.webmanifest`, icons), works offline (`sw.js`), and links back to the shared log in Claude so nobody logs in the wrong place by mistake.
+
+It relies on Claude's artifact platform for two things:
 
 | Feature | In Claude | Opened from this repo |
 |---|---|---|
@@ -23,12 +28,17 @@ This repo holds the same `index.html` as a copy. It relies on Claude's artifact 
 
 So a GitHub Pages or local copy works as a single-phone tracker, but does not share data with the live app.
 
+On iPhone, add the GitHub Pages copy to the Home Screen (Share, then Add to Home Screen). Safari can clear saved data for websites you haven't opened in a while, and a Home Screen app keeps it.
+
 ## Files
 
 - `index.html`: the whole app (HTML, CSS and JS in one file)
 - `img/marta-window.jpg`: hero photo
 - `img/marta-star.jpg`: empty-state photo
 - `img/marta-day-icon-1024.png`: app icon
+- `img/icon-180.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`: Home Screen icons
+- `manifest.webmanifest`: makes the GitHub Pages copy installable
+- `sw.js`: makes the GitHub Pages copy work offline. Bump `V` whenever the file list changes
 
 ## Run locally
 
