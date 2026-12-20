@@ -1,5 +1,5 @@
 /* Offline support for the GitHub Pages copy. Bump V whenever SHELL changes. */
-const V = 'marta-v2';
+const V = 'marta-v3';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest',
   'img/marta-window.jpg', 'img/marta-star.jpg',

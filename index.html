@@ -100,12 +100,57 @@ textarea{min-height:76px;resize:vertical}
 .bar span:last-child{text-align:end;font-weight:500}
 .alert{box-shadow:inset 0 0 0 2px var(--danger)}
 .alert h3{font-size:16px;font-weight:500;color:var(--danger)}
-.vets{margin-top:var(--space-4);padding-top:var(--space-2);border-top:1px solid var(--line)}
-.vets h3{color:var(--ink)}
-.vet{display:block;min-height:48px;padding:var(--space-2) 0;color:var(--ink);text-decoration:none;overflow-wrap:anywhere}
-.vet+.vet{border-top:1px solid var(--line)}
-.vet small{display:block;font-size:13px;color:var(--ink-muted)}
-.vet .num{display:block;color:var(--mango-ink);font-weight:500;white-space:nowrap}
+/* Vet card: Bachable components (Alert, Card, Button, Chip, Separator, Link) in Marta colours */
+.bds{--accent:var(--mango-500);--accent-hover:var(--mango-700);--accent-foreground:var(--on-mango);--accent-soft:var(--mango-soft);--accent-soft-foreground:var(--mango-ink);
+--default:var(--surface-2);--default-hover:var(--line);--default-foreground:var(--ink);--default-soft-foreground:var(--ink);
+--danger-soft-foreground:var(--danger);--foreground:var(--ink);--muted:var(--ink-muted);--separator:var(--line);--foreground-link:var(--mango-ink);
+--surface-foreground:var(--ink);--radius-panel:var(--radius-lg);--shadow-surface:var(--shadow-card);--ring-focus:0 0 0 2px var(--mango-700);
+--rounded-full:999px;--rounded-sm:4px;--border-width:1px;--font-sans:Inter,system-ui,sans-serif;
+display:grid;gap:var(--space-3)}
+.bc-tone--default{--tone-soft-fg:var(--default-soft-foreground)}
+.bc-tone--accent{--tone-soft:var(--accent-soft);--tone-soft-fg:var(--accent-soft-foreground)}
+.bc-tone--danger{--tone-soft-fg:var(--danger-soft-foreground)}
+.bc-surface{border-radius:var(--radius-panel);color:var(--surface-foreground)}
+.bc-surface--default{background:var(--surface);box-shadow:var(--shadow-surface)}
+.bc-notice{display:flex;align-items:flex-start;gap:var(--space-2);padding:var(--space-3) var(--space-4);border-radius:var(--radius-panel);font-family:var(--font-sans)}
+.bc-alert{background:var(--surface);box-shadow:var(--shadow-surface)}
+.bc-notice__icon{display:inline-flex;padding:2px;color:var(--tone-soft-fg)}
+.bc-notice__text{flex:1;min-width:0;display:flex;flex-direction:column}
+.bc-notice__title{font-size:14px;line-height:20px;font-weight:500;color:var(--tone-soft-fg)}
+.bc-notice__desc{font-size:14px;line-height:20px;color:var(--muted)}
+.bc-notice__desc ul{margin:var(--space-1) 0 0;padding-inline-start:18px;color:var(--foreground)}
+.bc-notice__desc li+li{margin-top:2px}
+.bc-card{position:relative;display:flex;flex-direction:column;overflow:hidden;font-family:var(--font-sans)}
+.bc-card__content{display:flex;flex-direction:column;gap:var(--space-3);padding:var(--space-4)}
+.bc-card__title{margin:0;font-size:16px;line-height:24px;font-weight:500}
+.bc-card__desc{margin:0;font-size:14px;line-height:20px;color:var(--muted)}
+.bc-card__foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-2)}
+.bc-button{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);height:44px;padding:0 var(--space-4);border:1px solid transparent;border-radius:var(--rounded-full);font:500 14px/20px var(--font-sans);white-space:nowrap;text-decoration:none;cursor:pointer;transition:background-color .15s ease,box-shadow .15s ease;-webkit-tap-highlight-color:transparent}
+.bc-button svg,.bc-ico{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bc-button:focus-visible,.bc-link:focus-visible{outline:none;box-shadow:var(--ring-focus)}
+.bc-button--full{width:100%}
+.bc-button--primary{background:var(--accent);color:var(--accent-foreground)}
+.bc-button--primary:hover{background:var(--accent-hover)}
+.bc-button--tertiary{background:var(--default);color:var(--default-foreground)}
+.bc-button--tertiary:hover{background:var(--default-hover)}
+.bc-chip{display:inline-flex;align-items:center;height:24px;padding:0 var(--space-2);border-radius:var(--rounded-full);font:500 13px/16px var(--font-sans);white-space:nowrap}
+.bc-chip--soft{background:var(--tone-soft);color:var(--tone-soft-fg)}
+.bc-chip--secondary{background:var(--default);color:var(--tone-soft-fg)}
+.bc-sep{display:flex;align-items:center;color:var(--muted);font:500 13px/16px var(--font-sans)}
+.bc-sep__line{flex:1;height:var(--border-width);background:var(--separator)}
+.bc-sep__label{padding:0 var(--space-3)}
+.bc-link{display:inline-flex;align-items:center;gap:2px;min-height:44px;color:var(--foreground-link);font:500 14px/20px var(--font-sans);text-decoration:none;border-radius:var(--rounded-sm)}
+.bc-link:hover{text-decoration:underline;text-underline-offset:3px;opacity:.8}
+.bc-link .bc-ico{width:10px;height:10px;opacity:.6}
+.vet{display:grid;gap:var(--space-2)}
+.vet-top{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2)}
+.vet-name{font-weight:500}
+.vet-row{display:flex;align-items:center;gap:var(--space-3);padding:var(--space-2) 0}
+.vet-row+.vet-row{border-top:var(--border-width) solid var(--separator)}
+.vet-row .vet-txt{flex:1;display:grid;font-size:15px;line-height:20px}
+.vet-row .vet-txt span{font-size:14px;color:var(--muted)}
+.bc-button--icon{width:44px;padding:0;flex:none}
+@media (prefers-reduced-motion:reduce){.bc-button{transition:none}}
 .alert ul{margin:6px 0 0;padding-inline-start:20px}
 .status{font-size:13px;color:var(--ink-muted);text-align:center;margin:var(--space-6) 0 var(--space-2)}
 .status a{color:var(--mango-ink);font-weight:500;text-underline-offset:2px}
@@ -161,19 +206,32 @@ textarea{min-height:76px;resize:vertical}
   <div class="card"><div class="bars" id="bars"></div><div class="hint">Female Maine Coon guide: about 3.2 to 4.5 kg at 6 months, 4.1 to 5.4 kg at 9 months.</div></div>
 
   <h2 class="sec">Call the vet if</h2>
-  <div class="card alert">
-    <h3>Now (emergency)</h3>
-    <ul><li>Straining in the litter box with no pee</li><li>Breathing with mouth open, or blue or pale gums</li><li>Ate a lily, or any part of one</li><li>Collapse, seizure, or vomiting many times in a row</li></ul>
-    <h3 style="margin-top:12px">Same day</h3>
-    <ul><li>No pee in 24 hours</li><li>Not eating for 24 hours</li><li>Diarrhoea or vomiting more than once</li><li>Hiding and listless</li></ul>
-    <div class="vets">
-      <h3>Who to call</h3>
-      <a class="vet" href="tel:+4687412700"><span>Haninge Djurklinik<small>Our vet. Hermanstorpsvägen 4, Handen. Mon–Thu 8–20, Fri 8–16. Takes urgent cases when they can, call first.</small></span><span class="num">08-741 27 00</span></a>
-      <div class="hint">Out of hours, Haninge Djurklinik refers to:</div>
-      <a class="vet" href="tel:+46101479000"><span>AniCura Regiondjursjukhuset Bagarmossen</span><span class="num">010-147 90 00</span></a>
-      <a class="vet" href="tel:+46843733401"><span>AWAKE Djursjukhus</span><span class="num">08-437 334 01</span></a>
-      <a class="vet" href="tel:+46850528800"><span>Evidensia Södra Djursjukhuset Kungens Kurva</span><span class="num">08-505 288 00</span></a>
-      <div class="hint">Insurance: Folksam Stor.</div>
+  <div class="bds">
+    <div class="bc-notice bc-alert bc-tone--danger">
+      <span class="bc-notice__icon"><svg class="bc-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span>
+      <div class="bc-notice__text"><span class="bc-notice__title">Now: emergency</span>
+        <div class="bc-notice__desc"><ul><li>Straining in the litter box with no pee</li><li>Breathing with mouth open, or blue or pale gums</li><li>Ate a lily, or any part of one</li><li>Collapse, seizure, or vomiting many times in a row</li></ul></div></div>
+    </div>
+    <div class="bc-notice bc-alert bc-tone--default">
+      <span class="bc-notice__icon"><svg class="bc-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>
+      <div class="bc-notice__text"><span class="bc-notice__title">Same day</span>
+        <div class="bc-notice__desc"><ul><li>No pee in 24 hours</li><li>Not eating for 24 hours</li><li>Diarrhoea or vomiting more than once</li><li>Hiding and listless</li></ul></div></div>
+    </div>
+    <div class="bc-card bc-surface bc-surface--default">
+      <div class="bc-card__content">
+        <div><h3 class="bc-card__title">Who to call</h3><p class="bc-card__desc">Tap a number to call.</p></div>
+        <div class="vet">
+          <div class="vet-top"><span class="vet-name">Haninge Djurklinik</span><span class="bc-chip bc-chip--soft bc-tone--accent">Our vet</span></div>
+          <p class="bc-card__desc">Hermanstorpsvägen 4, Handen. Mon–Thu 8–20, Fri 8–16. Takes urgent cases when they can, call first.</p>
+          <a class="bc-button bc-button--primary bc-button--full" href="tel:+4687412700" aria-label="Call Haninge Djurklinik, 08-741 27 00"><svg class="bc-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>Call 08-741 27 00</span></a>
+        </div>
+        <div class="bc-sep" role="separator" aria-label="Out of hours"><span class="bc-sep__line"></span><span class="bc-sep__label">Out of hours</span><span class="bc-sep__line"></span></div>
+        <p class="bc-card__desc">Haninge Djurklinik refers to these animal hospitals.</p>
+        <div class="vet-row"><span class="vet-txt">AniCura Regiondjursjukhuset Bagarmossen<span>010-147 90 00</span></span><a class="bc-button bc-button--tertiary bc-button--icon" href="tel:+46101479000" aria-label="Call AniCura Regiondjursjukhuset Bagarmossen, 010-147 90 00"><svg class="bc-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a></div>
+        <div class="vet-row"><span class="vet-txt">AWAKE Djursjukhus<span>08-437 334 01</span></span><a class="bc-button bc-button--tertiary bc-button--icon" href="tel:+46843733401" aria-label="Call AWAKE Djursjukhus, 08-437 334 01"><svg class="bc-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a></div>
+        <div class="vet-row"><span class="vet-txt">Evidensia Södra Djursjukhuset Kungens Kurva<span>08-505 288 00</span></span><a class="bc-button bc-button--tertiary bc-button--icon" href="tel:+46850528800" aria-label="Call Evidensia Södra Djursjukhuset Kungens Kurva, 08-505 288 00"><svg class="bc-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a></div>
+        <div class="bc-card__foot"><span class="bc-chip bc-chip--secondary bc-tone--default">Insurance: Folksam Stor</span><a class="bc-link" href="https://www.haningedjurklinik.se" target="_blank" rel="noopener">Opening and holiday hours<svg class="bc-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a></div>
+      </div>
     </div>
   </div>
 
