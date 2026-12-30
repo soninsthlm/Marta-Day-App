@@ -196,8 +196,8 @@ display:grid;gap:var(--space-3)}
 
   <h2 class="sec">Weight and notes</h2>
   <div class="card">
-    <label for="weight">Weight (kg), once a week</label>
-    <input id="weight" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 3,40">
+    <label for="weight">Weight (kg or grams), once a week</label>
+    <input id="weight" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 3,40 or 3400 g">
     <label for="note" style="margin-top:12px">Note for the day</label>
     <textarea id="note" placeholder="Appetite, mood, anything odd…"></textarea>
     <div class="hint">Saves when you tap outside the box.</div>
@@ -551,7 +551,7 @@ $("undo").addEventListener("click",()=>{
   if(!last||last.day!==day)return;
   const{k,prev}=last;last=null;save({[k]:prev});toast("Undone");
 });
-$("weight").addEventListener("change",e=>{const v=parseFloat(e.target.value.trim().replace(",","."));save({weight:isFinite(v)&&v>0?Math.round(v*100)/100:null});toast("Weight saved")});
+$("weight").addEventListener("change",e=>{let v=parseFloat(e.target.value.trim().replace(",","."));if(v>=100)v=v/1000;save({weight:isFinite(v)&&v>0?Math.round(v*100)/100:null});toast("Weight saved")});
 $("note").addEventListener("change",e=>{save({note:e.target.value.slice(0,1000)});toast("Note saved")});
 for(const n of["Son","Ema"])$("w-"+n).addEventListener("click",()=>setWho(n));
 $("prev").addEventListener("click",()=>{const d=fromKey(day);d.setDate(d.getDate()-1);go(key(d))});
